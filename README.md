@@ -1,2 +1,0 @@
-# Allpromptzzz
-All promptz website
