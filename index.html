@@ -1,6 +1,19 @@
 # Allpromptzzz
 All promptz website
-<!DOCTYPE html>
+<!DOCTYPE html>.search-box{
+    padding:20px;
+    text-align:center;
+}
+
+.search-box input{
+    width:90%;
+    max-width:500px;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:18px;
+    outline:none;
+}
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -88,7 +101,9 @@ textarea{
 
 <header>
 ALLPROMPTZ
-</header>
+</header><div class="search-box">
+  <input type="text" id="searchInput" placeholder="Search prompts..." onkeyup="searchPrompt()">
+</div>
 
 <div class="card">
 
@@ -106,7 +121,20 @@ Create a futuristic AI warrior with neon lights, cyberpunk city background, ultr
 
 </div>
 
-<script>
+<script>function searchPrompt() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+
+    for (let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            cards[i].style.display = "block";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
 
 function copyPrompt() {
 
