@@ -8,7 +8,128 @@ All promptz website
 <title>AllPromptZ</title>
 
 <style>
+body{<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AllPromptZ</title>
+
+<style>
 body{
+    margin:0;
+    font-family:Arial;
+    background:#0d0d0d;
+    color:white;
+    text-align:center;
+}
+
+header{
+    padding:20px;
+    font-size:32px;
+    font-weight:bold;
+    background:black;
+    color:#00ffcc;
+}
+
+.card{
+    background:#1a1a1a;
+    width:90%;
+    max-width:400px;
+    margin:30px auto;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 20px #00ffcc33;
+}
+
+.card img{
+    width:100%;
+    border-radius:15px;
+}
+
+.prompt{
+    margin-top:15px;
+    background:#111;
+    padding:15px;
+    border-radius:10px;
+    font-size:15px;
+}
+
+button{
+    margin-top:15px;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    margin-right:10px;
+}
+
+.copy{
+    background:#00ffcc;
+}
+
+.paste{
+    background:#ffcc00;
+}
+
+textarea{
+    width:90%;
+    height:100px;
+    margin-top:20px;
+    border-radius:10px;
+    padding:10px;
+    font-size:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ALLPROMPTZ
+</header>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop" alt="AI Image">
+
+<div class="prompt" id="promptText">
+Create a futuristic AI warrior with neon lights, cyberpunk city background, ultra realistic, 4k.
+</div>
+
+<button class="copy" onclick="copyPrompt()">Copy</button>
+
+<button class="paste" onclick="pastePrompt()">Paste</button>
+
+<textarea id="pasteBox" placeholder="Pasted prompt yahan ayega..."></textarea>
+
+</div>
+
+<script>
+
+function copyPrompt() {
+
+let text = document.getElementById("promptText").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Prompt Copied 🔥");
+
+}
+
+async function pastePrompt() {
+
+let text = await navigator.clipboard.readText();
+
+document.getElementById("pasteBox").value = text;
+
+}
+
+</script>
+
+</body>
+</html>
 margin:0;
 font-family:Arial;
 background:black;
